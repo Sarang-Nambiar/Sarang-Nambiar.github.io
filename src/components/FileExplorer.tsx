@@ -39,7 +39,7 @@ export default function FileExplorer() {
 
   const crumbs = (
     <div className={styles.crumbs}>
-      <button type="button" onClick={() => { setFolder(null); setItem(null); setCategory(null); }}>Coding Portfolio</button>
+      <button type="button" onClick={() => { setFolder(null); setItem(null); setCategory(null); }}>All work</button>
       {open && <>
         <span>/</span>
         <button type="button" onClick={() => setItem(null)}>{open.label}</button>

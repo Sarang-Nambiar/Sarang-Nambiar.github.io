@@ -19,6 +19,9 @@ export interface PortfolioItem {
 export interface Profile {
   name: string;
   tagline: string;
+  headline: string; // live view heading
+  intro: string; // one sentence under the heading
+  heroPhoto: string; // id from photos.json shown in live view
   bio: string;
   links: { flickr: string; linkedin: string; github: string };
 }
@@ -32,4 +35,4 @@ export interface Photo {
   large: string;
 }
 
-export type Mode = 'live' | 'playback' | 'menu' | 'info' | 'about';
+export type Mode = 'live' | 'playback' | 'menu' | 'about';

@@ -1,20 +1,17 @@
 .live, .playback { position: absolute; inset: 0; }
-.start {
-  position: absolute; inset: 0; margin: 0;
-  display: flex; align-items: center; justify-content: center; gap: 0.45em;
-  padding: 0 24px; text-align: center;
-  color: var(--accent); font-size: clamp(.8rem, 1.6vw, 1rem); letter-spacing: .04em;
-}
-.start svg { flex: none; }
-
 .header {
   position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-  display: flex; align-items: center; gap: 8px;
-  padding: 9px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 40px; padding: 0 2px 0 14px;
   background: rgba(0, 0, 0, .65); border-bottom: 1px solid #262626;
-  color: var(--accent); font-size: .75rem; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); font-size: .88rem; font-weight: 700;
 }
+.close {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer;
+}
+.close:hover { color: var(--accent); }
+.close:focus-visible { outline-offset: -4px; }
 
 .panel {
   position: absolute; inset: 48px 5% 5%;
@@ -83,4 +80,12 @@
   position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px;
   font-size: .75rem; letter-spacing: .08em; text-align: center;
   background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+
+/* Phones: panels use the whole screen instead of floating inside it. */
+@media (orientation: portrait) and (max-width: 768px), (max-height: 500px) {
+  .panel { inset: 40px 0 0; padding: 14px; border: 0; border-radius: 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; scrollbar-width: none; }
+  .chips button { flex: none; min-height: 36px; }
+  .files button { flex-wrap: wrap; gap: 2px 10px; }
 }

@@ -42,26 +42,26 @@
   gap: 18px;
   width: calc(var(--dial) + 4px);
 }
-.buttons { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
+/* A round button with its name engraved on the body beside it. */
+.control {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0; border: 0; background: none;
+  color: #d0d0d0; font-size: .86rem; font-weight: 600; cursor: pointer;
+}
 .btn {
-  width: var(--btn-size);
-  height: var(--btn-size);
-  flex: none;
-  padding: 0;
-  border: 1px solid var(--btn-border);
-  border-radius: 50%;
-  background: var(--btn);
-  color: var(--btn-ink);
-  font-size: calc(var(--btn-size) * 0.27);
-  font-weight: 700;
-  letter-spacing: 0;
-  cursor: pointer;
+  width: var(--btn-size); height: var(--btn-size); flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--btn-border); border-radius: 50%;
+  background: var(--btn); color: var(--btn-ink);
+  font-size: calc(var(--btn-size) * 0.27); font-weight: 700;
   transition: background 0.15s, transform 0.1s;
 }
-.btn:hover { background: var(--btn-hover); }
-.btn:active { transform: scale(0.94); }
-.active, .active:hover { background: var(--accent); border-color: var(--accent); color: #111; }
-.fs { font-size: calc(var(--btn-size) * 0.4); }
+.control:hover .btn { background: var(--btn-hover); }
+.control:active .btn { transform: scale(0.94); }
+.active { color: var(--accent); }
+.active .btn, .active:hover .btn { background: var(--accent); border-color: var(--accent); color: #111; }
+.fs .btn { width: calc(var(--btn-size) * .72); height: calc(var(--btn-size) * .72); margin-left: calc(var(--btn-size) * .14); font-size: calc(var(--btn-size) * .32); }
 
 /* Fullscreen (or the fallback "expanded" state): the whole camera fills the display. */
 .body:fullscreen, .expanded {
@@ -78,17 +78,44 @@
 .body:fullscreen .screen, .expanded .screen { height: 100%; aspect-ratio: auto; }
 .body:fullscreen .controls, .expanded .controls { justify-content: center; gap: 36px; }
 
-@media (max-width: 768px), (orientation: portrait) {
+/* Portrait: the screen takes all the spare height, controls sit in thumb reach. */
+@media (orientation: portrait) {
   .body {
-    --btn-size: 40px;
-    --dial: 92px;
+    --btn-size: 46px;
+    --dial: 84px;
     max-width: 100%;
     flex-direction: column;
+    gap: 12px;
     padding: 12px;
   }
-  .controls { flex-direction: row; width: 100%; align-items: center; gap: 10px; }
-  .buttons { flex: 1; flex-direction: row; justify-content: space-between; gap: 4px; }
-  .body:fullscreen, .expanded { --btn-size: 44px; --dial: 96px; }
-  .body:fullscreen .controls, .expanded .controls { justify-content: space-between; gap: 10px; }
-  .body:fullscreen .screenWrap, .expanded .screenWrap { flex: 1; }
+  .screenWrap { flex: 1; min-height: 0; align-items: stretch; }
+  .screen { aspect-ratio: auto; }
+  .controls, .body:fullscreen .controls, .expanded .controls {
+    flex-direction: row; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .buttons { flex: 1; flex-direction: row; justify-content: space-between; gap: 4px; max-width: 420px; }
+  .control { flex-direction: column; gap: 5px; font-size: .78rem; }
+  .fs { align-self: flex-start; }
+  .fs .btn { width: 40px; height: 40px; margin: 3px 0 0; }
+  .body:fullscreen, .expanded { --btn-size: 46px; --dial: 84px; padding: 12px; height: 100dvh; }
+}
+
+/* Phones held sideways: shrink the controls so the camera fits. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .body, .body:fullscreen, .expanded { --btn-size: 38px; --dial: 76px; padding: 10px; gap: 12px; }
+  .body { max-width: 100%; height: 100%; }
+  .screenWrap { align-items: stretch; }
+  .screen { aspect-ratio: auto; }
+  .controls { width: 104px; gap: 8px; }
+  .control { gap: 8px; font-size: .8rem; }
+  .body:fullscreen .controls, .expanded .controls { gap: 12px; }
+  .buttons { gap: 6px; }
+}
+
+/* Smallest phones. */
+@media (orientation: portrait) and (max-width: 360px) {
+  .body, .body:fullscreen, .expanded { --btn-size: 40px; --dial: 62px; }
+  .controls, .body:fullscreen .controls, .expanded .controls { gap: 8px; }
+  .control { font-size: .72rem; }
+  .fs .btn { width: 34px; height: 34px; }
 }

@@ -38,3 +38,12 @@
 .flash:active { transform: scale(0.94); }
 .on { background: var(--accent); border-color: var(--accent); color: #111; }
 .on:hover { background: var(--accent); }
+
+@media (orientation: portrait) and (max-width: 768px) {
+  .nav { min-height: 0; padding-block: 8px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .nav { min-height: 0; padding-block: 2px; }
+  .brand strong { font-size: 1.7rem; }
+  .flash { width: 36px; height: 36px; }
+}

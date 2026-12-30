@@ -1,9 +1,9 @@
 import type { Mode, Photo, Profile } from '../types';
 import FileExplorer from './FileExplorer';
-import InfoIcon from './InfoIcon';
+import LiveView from './LiveView';
 import Playback from './Playback';
 import ScreenHeader from './ScreenHeader';
-import { AboutPanel, InfoPanel } from './Panels';
+import AboutPanel from './AboutPanel';
 import styles from '../styles/screen.module.css';
 
 interface Props {
@@ -13,43 +13,28 @@ interface Props {
   index: number;
   onStep: (d: number) => void;
   onFullscreen: () => void;
+  onToggle: (m: Mode) => void;
 }
 
-export default function Screen({ mode, profile, photos, index, onStep, onFullscreen }: Props) {
+export default function Screen({ mode, profile, photos, index, onStep, onFullscreen, onToggle }: Props) {
+  const close = () => onToggle(mode);
+
+  if (mode === 'live') {
+    const hero = photos.find((p) => p.id === profile.heroPhoto) ?? photos[0];
+    return <LiveView profile={profile} photo={hero} onOpen={onToggle} />;
+  }
   if (mode === 'playback') {
     return (
       <>
         <Playback photos={photos} index={index} onStep={onStep} onFullscreen={onFullscreen} />
-        <ScreenHeader icon="▶" label="Hobby" />
+        <ScreenHeader label="Photos" onClose={close} />
       </>
     );
   }
-
   return (
     <div className={styles.live}>
-      {mode === 'live' && (
-        <p className={styles.start}>
-          Click on <InfoIcon size={18} /> to learn more
-        </p>
-      )}
-      {mode === 'menu' && (
-        <>
-          <ScreenHeader icon="</>" label="Coding" />
-          <FileExplorer />
-        </>
-      )}
-      {mode === 'info' && (
-        <>
-          <ScreenHeader icon="ⓘ" label="Info" />
-          <InfoPanel />
-        </>
-      )}
-      {mode === 'about' && (
-        <>
-          <ScreenHeader icon="☺" label="About me" />
-          <AboutPanel profile={profile} />
-        </>
-      )}
+      <ScreenHeader label={mode === 'menu' ? 'Work' : 'About'} onClose={close} />
+      {mode === 'menu' ? <FileExplorer /> : <AboutPanel profile={profile} />}
     </div>
   );
 }
