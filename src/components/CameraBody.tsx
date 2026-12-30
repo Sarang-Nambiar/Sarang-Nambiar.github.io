@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
 import type { Mode, Photo, Profile } from '../types';
 import Dial from './Dial';
-import InfoIcon from './InfoIcon';
 import Screen from './Screen';
 import styles from '../styles/camera.module.css';
 
@@ -15,11 +13,10 @@ interface Props {
   onStep: (d: number) => void;
 }
 
-const BUTTONS: { mode: Exclude<Mode, 'live'>; label: string; text: ReactNode }[] = [
-  { mode: 'menu', label: 'Coding portfolio: projects, experience and awards', text: '</>' },
-  { mode: 'playback', label: 'Hobby: browse my photos', text: '▶' },
-  { mode: 'info', label: 'Info: how to navigate', text: <InfoIcon size={26} /> },
-  { mode: 'about', label: 'About me', text: 'ME' },
+const BUTTONS: { mode: Exclude<Mode, 'live'>; label: string; icon: string }[] = [
+  { mode: 'menu', label: 'Work', icon: '</>' },
+  { mode: 'playback', label: 'Photos', icon: '▶' },
+  { mode: 'about', label: 'About', icon: 'ME' },
 ];
 
 export default function CameraBody({ mode, onToggle, profile, photos, index, onStep }: Props) {
@@ -48,6 +45,13 @@ export default function CameraBody({ mode, onToggle, profile, photos, index, onS
     }
   };
 
+  // Opening or closing from the screen removes the button that was clicked, so
+  // hand keyboard focus to the matching control on the camera body.
+  const toggleFromScreen = (m: Mode) => {
+    onToggle(m);
+    bodyRef.current?.querySelector<HTMLButtonElement>(`[data-mode="${m}"]`)?.focus();
+  };
+
   return (
     <div ref={bodyRef} className={`${styles.body} ${expanded ? styles.expanded : ''}`}>
       <div className={styles.screenWrap}>
@@ -59,6 +63,7 @@ export default function CameraBody({ mode, onToggle, profile, photos, index, onS
             index={index}
             onStep={onStep}
             onFullscreen={toggleFullscreen}
+            onToggle={toggleFromScreen}
           />
         </div>
       </div>
@@ -68,21 +73,23 @@ export default function CameraBody({ mode, onToggle, profile, photos, index, onS
             <button
               key={b.mode}
               type="button"
-              className={`${styles.btn} ${mode === b.mode ? styles.active : ''}`}
-              aria-label={b.label}
+              data-mode={b.mode}
+              className={`${styles.control} ${mode === b.mode ? styles.active : ''}`}
               aria-pressed={mode === b.mode}
               onClick={() => onToggle(b.mode)}
             >
-              {b.text}
+              <span className={styles.btn} aria-hidden="true">{b.icon}</span>
+              {b.label}
             </button>
           ))}
           <button
             type="button"
-            className={`${styles.btn} ${styles.fs}`}
-            aria-label="Toggle fullscreen camera"
+            className={`${styles.control} ${styles.fs}`}
+            aria-label="Toggle fullscreen"
+            title="Toggle fullscreen"
             onClick={toggleFullscreen}
           >
-            ⛶
+            <span className={styles.btn} aria-hidden="true">⛶</span>
           </button>
         </div>
         <Dial onStep={onStep} />
